@@ -1,0 +1,9 @@
+{
+  "name": "Машка мне должна",
+  "short_name": "Машка должна",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e9ddff",
+  "theme_color": "#e9ddff",
+  "lang": "ru"
+}

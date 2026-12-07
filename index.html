@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8dcff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Машка должна">
+  <meta name="description" content="Личный учёт продаж и суммы к переводу">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Машка мне должна</title>
+  <style>
+    :root{color-scheme:light;--bg:#e9ddff;--ink:#171322;--muted:#777087;--purple:#b99af7;--purple-deep:#9b76e8;--pink:#f36ab7;--yellow:#ffc45e;--blue:#8ea4ff;--line:#e9e3f2;--radius:28px}
+    *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100svh;padding:calc(env(safe-area-inset-top) + 18px) 17px calc(env(safe-area-inset-bottom) + 28px);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 90% 8%,#fff8 0,transparent 28%),radial-gradient(ellipse at 0% 50%,#d1baff 0,transparent 35%),var(--bg);overflow-x:hidden}
+    .app{max-width:520px;margin:0 auto;position:relative}.top{display:flex;align-items:center;justify-content:space-between;margin:5px 3px 22px}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#796b99;font-weight:800}.title{font-size:30px;line-height:1.02;font-weight:900;letter-spacing:-.065em;margin:6px 0 0;max-width:290px}.settings{width:44px;height:44px;border:1px solid #fff9;border-radius:17px;background:#ffffff8c;color:#5d4d7b;font-size:20px;box-shadow:0 8px 20px #8065b31c;backdrop-filter:blur(16px)}
+    .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#c7aaff 0%,#b28cf3 55%,#a985ed 100%);border:1px solid #ffffffa8;border-radius:34px;padding:24px 23px 20px;box-shadow:0 18px 35px #7655b43b,inset 0 1px 0 #fff9;min-height:242px}.hero:before{content:"✳";position:absolute;z-index:-1;right:-4px;top:17px;font-size:150px;line-height:1;color:#ffd36c;text-shadow:0 13px 15px #8d5bc74a;transform:rotate(13deg)}.hero:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;border-radius:50%;right:4px;bottom:-128px;background:#fff5;filter:blur(3px)}.hero-label{font-size:13px;font-weight:750;color:#49356f}.owed{font-size:clamp(39px,11vw,57px);font-weight:900;letter-spacing:-.075em;line-height:1.02;margin:13px 0 23px;font-variant-numeric:tabular-nums;max-width:90%;overflow-wrap:anywhere;color:#171322;text-shadow:0 1px #fff5}.owed span{font-size:.52em;letter-spacing:-.03em;color:#49356f}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}.stat{min-width:0;background:#fff9;border:1px solid #fff9;border-radius:20px;padding:12px 13px;box-shadow:0 8px 18px #684a9c1b;backdrop-filter:blur(15px)}.stat small{display:block;color:#625777;font-size:10px;font-weight:650;line-height:1.25;margin-bottom:7px}.stat strong{font-size:clamp(15px,4.2vw,19px);letter-spacing:-.045em;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .add-wrap{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;margin:-12px 0 21px}.add{width:76px;height:76px;border:5px solid var(--bg);border-radius:27px;background:linear-gradient(145deg,#ff91cf,#ee59ae);color:#fff;font-size:43px;font-weight:350;box-shadow:0 11px 22px #b64c9c52,inset 0 2px 3px #fff8;cursor:pointer;transform:rotate(-5deg);transition:transform .15s}.add:active{transform:rotate(0) scale(.94)}.add-caption{font-size:12px;color:#625777;font-weight:800;margin-top:8px;letter-spacing:.01em}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:0 3px 12px}.section-head h2{font-size:20px;letter-spacing:-.055em;margin:0;font-weight:900}.count{font-size:11px;color:#655b78;background:#ffffffa8;padding:7px 11px;border-radius:20px;border:1px solid #fff}.history{background:#fffdfd;border:1px solid #fff;border-radius:25px;overflow:hidden;box-shadow:0 12px 28px #8065b31c}.empty{padding:27px 18px;text-align:center;color:#8a8298;font-size:13px;line-height:1.55}.entry{display:flex;align-items:center;gap:10px;padding:14px 13px;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entry-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:14px;background:#fff0d6;color:#9b6513;font-size:17px;font-weight:850;flex-shrink:0;box-shadow:inset 0 1px 0 #fff}.entry-main{min-width:0;flex:1}.entry-name{font-size:13px;font-weight:850}.entry-sub{font-size:10px;color:#92899f;margin-top:4px}.entry-amount{font-size:14px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}.entry-actions{display:flex;gap:1px;margin-left:1px}.entry-actions button{border:0;background:#f4effb;color:#776b8d;font-size:16px;padding:7px;border-radius:10px}.entry-actions button:active{background:#e8ddf7}
+    .foot{display:flex;justify-content:space-between;gap:12px;margin:13px 4px 0}.link{border:0;background:none;color:#746987;font-size:11px;font-weight:700;padding:8px 0}.link.danger{color:#bd5684}.note{font-size:10px;color:#847a96;text-align:center;line-height:1.5;margin:17px 10px 0}
+    .overlay{position:fixed;inset:0;background:#241b35a8;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5;backdrop-filter:blur(8px)}.overlay.show{display:flex}.sheet{width:100%;max-width:520px;background:#fbf8ff;border:1px solid #fff;border-radius:30px;padding:22px 19px calc(18px + env(safe-area-inset-bottom));box-shadow:0 20px 70px #17102455}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.sheet h3{margin:0;font-size:21px;letter-spacing:-.05em;font-weight:900}.close{border:0;background:#eee7f8;color:#625777;border-radius:50%;width:34px;height:34px;font-size:20px}.field-label{font-size:12px;color:#756b88;font-weight:750;display:block;margin:0 0 8px}.amount-input{width:100%;border:1px solid #e1d7f0;background:#fff;border-radius:18px;padding:17px 15px;color:var(--ink);font-size:27px;font-weight:800;outline:none;font-variant-numeric:tabular-nums}.amount-input:focus{border-color:#a985ed;box-shadow:0 0 0 4px #b99af733}.hint{font-size:11px;color:#8b8299;margin:9px 2px 18px}.save{width:100%;border:0;border-radius:17px;background:linear-gradient(135deg,#b99af7,#9e7ce8);color:#211631;font-size:15px;font-weight:850;padding:16px;box-shadow:0 8px 18px #9472d52e}.delete-confirm{background:#fff0f3;border:1px solid #f5d6e0;border-radius:16px;padding:13px;font-size:13px;line-height:1.45;margin-bottom:14px;color:#744455}.secondary{width:100%;border:1px solid #e6deef;background:transparent;color:var(--ink);padding:14px;border-radius:15px;margin-top:9px;font-weight:700}
+    @media(min-width:600px){body{padding-top:35px}.overlay{align-items:center}.sheet{border-radius:30px}}
+    @media(max-width:370px){.title{font-size:27px}.hero{padding:21px 18px}.hero:before{font-size:125px;right:-8px}.stat{padding:11px 9px}.entry{gap:7px;padding:12px 9px}.entry-actions button{padding:6px}}
+  </style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div><div class="eyebrow">Твой личный счётчик</div><h1 class="title">Машка мне должна</h1></div><button class="settings" id="backupBtn" aria-label="Резервная копия" title="Экспорт данных">↗</button></header>
+  <section class="hero" aria-live="polite">
+    <div class="hero-label">Маша должна тебе</div>
+    <div class="owed" id="owed">0,00 <span>₽</span></div>
+    <div class="stats">
+      <div class="stat"><small>Всего продано</small><strong id="salesTotal">0 ₽</strong></div>
+      <div class="stat"><small>Твоя ставка после налога</small><strong>1,2441%</strong></div>
+    </div>
+  </section>
+  <div class="add-wrap"><button class="add" id="addBtn" aria-label="Добавить продажу">+</button><div class="add-caption">Добавить новую продажу</div></div>
+  <div class="section-head"><h2>История продаж</h2><span class="count" id="count">0 продаж</span></div>
+  <section class="history" id="history"><div class="empty">Пока здесь пусто.<br>Нажми на плюс и добавь первую продажу.</div></section>
+  <div class="foot"><button class="link" id="exportBtn">Скачать резервную копию</button><button class="link danger" id="resetBtn">Очистить всё</button></div>
+  <p class="note">Расчёт: сумма продаж × 1,43% − 13% налога с комиссии.<br>Данные хранятся в этом браузере на этом iPhone.</p>
+</main>
+<div class="overlay" id="entryOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet"><div class="sheet-head"><h3 id="modalTitle">Новая продажа</h3><button class="close" data-close="entryOverlay" aria-label="Закрыть">×</button></div>
+    <label class="field-label" for="amountInput">Сумма продажи, ₽</label><input class="amount-input" id="amountInput" inputmode="decimal" autocomplete="off" placeholder="Например, 12 500" maxlength="14">
+    <div class="hint">Введи только сумму. Дату указывать не нужно.</div><button class="save" id="saveEntry">Добавить в историю</button>
+  </div>
+</div>
+<div class="overlay" id="deleteOverlay" role="dialog" aria-modal="true">
+  <div class="sheet"><div class="sheet-head"><h3>Удалить продажу?</h3><button class="close" data-close="deleteOverlay" aria-label="Закрыть">×</button></div><div class="delete-confirm" id="deleteText">Эта сумма будет вычтена из общего итога и пересчёта.</div><button class="save" id="confirmDelete" style="background:#ff7777">Удалить продажу</button><button class="secondary" data-close="deleteOverlay">Оставить</button></div>
+</div>
+<div class="overlay" id="resetOverlay" role="dialog" aria-modal="true">
+  <div class="sheet"><div class="sheet-head"><h3>Очистить всю историю?</h3><button class="close" data-close="resetOverlay" aria-label="Закрыть">×</button></div><div class="delete-confirm">Все продажи будут удалены, а сумма к переводу станет нулевой. Это действие нельзя отменить.</div><button class="save" id="confirmReset" style="background:#ff7777">Да, очистить всё</button><button class="secondary" data-close="resetOverlay">Отмена</button></div>
+</div>
+<script>
+(() => {
+  const KEY='mashka-mne-dolzhna-v1';
+  let entries=[]; let editingId=null; let deletingId=null;
+  const $=id=>document.getElementById(id);
+  const money=n=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' ₽';
+  const rub=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₽';
+  const safeLoad=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(x=>x&&Number.isFinite(x.amount)&&x.amount>0):[]}catch{return []}};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(entries))}catch{alert('Не удалось сохранить данные. Освободи место в браузере и попробуй ещё раз.')}};
+  const total=()=>entries.reduce((s,e)=>s+e.amount,0);
+  const owed=()=>Math.round((total()*0.0143*0.87+Number.EPSILON)*100)/100;
+  function render(){
+    const sum=total(); $('owed').innerHTML=money(owed()).replace(' ₽',' <span>₽</span>'); $('salesTotal').textContent=rub(sum); $('count').textContent=entries.length+' '+plural(entries.length,['продажа','продажи','продаж']);
+    const h=$('history'); if(!entries.length){h.innerHTML='<div class="empty">Пока здесь пусто.<br>Нажми на плюс и добавь первую продажу.</div>';return}
+    h.innerHTML=[...entries].reverse().map((e,i)=>`<div class="entry"><div class="entry-icon">₽</div><div class="entry-main"><div class="entry-name">Продажа №${entries.length-i}</div><div class="entry-sub">Комиссия: ${money(e.amount*.0143*.87)}</div></div><div class="entry-amount">${rub(e.amount)}</div><div class="entry-actions"><button aria-label="Изменить" data-edit="${e.id}">✎</button><button aria-label="Удалить" data-delete="${e.id}">×</button></div></div>`).join('');
+  }
+  function plural(n,forms){const x=n%100;return forms[(x>10&&x<20)?2:(n%10===1?0:(n%10>=2&&n%10<=4?1:2))]}
+  function open(id){$(id).classList.add('show')};function close(id){$(id).classList.remove('show')}
+  function parseAmount(v){const n=Number(String(v).replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)&&n>0?n:null}
+  function showEntry(id=null){editingId=id; $('modalTitle').textContent=id?'Изменить продажу':'Новая продажа';$('saveEntry').textContent=id?'Сохранить изменения':'Добавить в историю';const found=entries.find(e=>e.id===id);$('amountInput').value=found?String(found.amount).replace('.',','):'';open('entryOverlay');setTimeout(()=>$('amountInput').focus(),120)}
+  $('addBtn').addEventListener('click',()=>showEntry());
+  $('saveEntry').addEventListener('click',()=>{const amount=parseAmount($('amountInput').value);if(!amount){$('amountInput').focus();$('amountInput').setCustomValidity('Введи сумму больше нуля');$('amountInput').reportValidity();$('amountInput').setCustomValidity('');return}if(editingId){const e=entries.find(x=>x.id===editingId);if(e)e.amount=amount}else{entries.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),amount})}save();render();close('entryOverlay')});
+  $('amountInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('saveEntry').click()});
+  $('history').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]');const del=e.target.closest('[data-delete]');if(edit)showEntry(edit.dataset.edit);if(del){deletingId=del.dataset.delete;const item=entries.find(x=>x.id===deletingId);$('deleteText').textContent=`Продажа на ${rub(item?.amount||0)} будет удалена. Общая сумма и сумма к переводу пересчитаются.`;open('deleteOverlay')}});
+  $('confirmDelete').addEventListener('click',()=>{entries=entries.filter(e=>e.id!==deletingId);save();render();close('deleteOverlay')});
+  $('resetBtn').addEventListener('click',()=>open('resetOverlay'));
+  $('confirmReset').addEventListener('click',()=>{entries=[];save();render();close('resetOverlay')});
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>close(b.dataset.close)));
+  document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)close(o.id)}));
+  function exportData(){const blob=new Blob([JSON.stringify({app:'Машка мне должна',version:1,entries},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mashka-mne-dolzhna-backup.json';a.click();URL.revokeObjectURL(url)}
+  $('exportBtn').addEventListener('click',exportData);$('backupBtn').addEventListener('click',exportData);
+  // Первые продажи, переданные пользователем 07.12.2026.
+  // Добавляем их только при первом запуске, чтобы не дублировать уже сохранённую историю.
+  const initialSales=[3606,4157,5999,12753,6447,9899,10297,13901,13000,6041];
+  if(localStorage.getItem(KEY)===null){
+    entries=initialSales.map((amount,i)=>({id:'initial-sale-'+(i+1),amount}));
+    save();
+  }else{
+    entries=safeLoad();
+  }
+  render();
+  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
